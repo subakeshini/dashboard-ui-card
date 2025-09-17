@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+  <!-- Layout Wrapper -->
+  <div class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="bg-white shadow-md w-full md:w-64 p-6">
+      <h2 class="text-2xl font-bold mb-6">📊 Dashboard</h2>
+      <nav class="space-y-3">
+        <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Dashboard</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Reports</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Analytics</a>
+        <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 space-y-6">
+
+      <!-- Top Row: Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-blue-500 text-white rounded-lg shadow-md p-5">
+          <h3 class="text-lg font-semibold">Users</h3>
+          <p class="text-2xl font-bold mt-2">1,204</p>
+        </div>
+        <div class="bg-green-500 text-white rounded-lg shadow-md p-5">
+          <h3 class="text-lg font-semibold">Revenue</h3>
+          <p class="text-2xl font-bold mt-2">$32,450</p>
+        </div>
+        <div class="bg-yellow-400 text-white rounded-lg shadow-md p-5">
+          <h3 class="text-lg font-semibold">Orders</h3>
+          <p class="text-2xl font-bold mt-2">876</p>
+        </div>
+        <div class="bg-red-500 text-white rounded-lg shadow-md p-5">
+          <h3 class="text-lg font-semibold">Errors</h3>
+          <p class="text-2xl font-bold mt-2">14</p>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Charts -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Line Chart -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h4 class="text-xl font-semibold mb-4">Monthly Sales</h4>
+          <canvas id="salesChart"></canvas>
+        </div>
+
+        <!-- Bar Chart -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+          <h4 class="text-xl font-semibold mb-4">User Growth</h4>
+          <canvas id="usersChart"></canvas>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Chart.js Config -->
+   <script>
+    // Line Chart
+    new Chart(document.getElementById('salesChart'), {
+      type: 'line',
+      data: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+        datasets: [{
+          label: 'Sales ($)',
+          data: [4000, 6000, 8000, 10000, 12000, 14000],
+          borderColor: '#3B82F6',
+          backgroundColor: 'rgba(59, 130, 246, 0.2)',
+          fill: true,
+          tension: 0.4,
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
+          }
+        }
+      }
+    });
+
+    // Bar Chart
+    new Chart(document.getElementById('usersChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+        datasets: [{
+          label: 'New Users',
+          data: [120, 300, 500, 800],
+          backgroundColor: '#10B981',
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            display: true,
+            position: 'top'
+          }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html> 
